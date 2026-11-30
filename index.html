@@ -957,17 +957,17 @@ m.hd.position.set(m.tr[0],m.tr[1],m.tr[2]);m.hd.material.opacity=ends*.35*ent;m.
 const PAL=[['#ffffff','#F9731A'],['#6C9CFF','#2563EB'],['#4FE3CF','#14B8A6'],['#FFC95C','#F59E0B'],['#FFB27A','#F9731A'],['#B79CFF','#8B5CF6'],['#F5A8FF','#D946EF'],['#8AD8FF','#38BDF8']].map(a=>[new T.Color(a[0]),new T.Color(a[1])]);
 let ps=0,lsy=scrollY,fxn=0;const fxEls=[...document.querySelectorAll('#skills .chips,.proj-card')];
 function fx(dt){const sy=scrollY,p=cl(sy/Math.max(document.documentElement.scrollHeight-innerHeight,1),0,1);
-boost=Math.min(boost+Math.abs(sy-lsy)*.006,2.5);lsy=sy;const o=ps;ps=p;flow+=(ps-o)*9;
+boost=Math.min(boost+Math.abs(sy-lsy)*.006,2.5);if(sy!==lsy)dirT=sy>lsy?1:-1;dir+=(dirT-dir)*.08;lsy=sy;const o=ps;ps=p;flow+=(ps-o)*9;
 {const c0=HS*FH-1.95,c1=1.55;grp.position.y=5-(c0+(c1-c0)*ps)}grp.rotation.y=ry;el.style.opacity=.75;
 const q=ps*(PAL.length-1),i=Math.min(Math.floor(q),PAL.length-2),f=q-i;
 tl.copy(PAL[i][0]).lerp(PAL[i+1][0],f);td.copy(tl).lerp(WH,.35);cc.copy(PAL[i][1]).lerp(PAL[i+1][1],f);if(++fxn%10===0){const s='#'+tl.getHexString();fxEls.forEach(e=>e.style.setProperty('--fx',s))}}
 function size(){const w=el.clientWidth||1,h=el.clientHeight||1;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(el);size();
-let flow=0,clock=0,born=0,last=performance.now(),vis=true,raf,rx=0,ry=0,tx=0,ty=0,boost=0,px=null,py=null;
+let dir=1,dirT=1,flow=0,clock=0,born=0,last=performance.now(),vis=true,raf,rx=0,ry=0,tx=0,ty=0,boost=0,px=null,py=null;
 addEventListener("pointermove",e=>{const w=innerWidth,h=innerHeight;ty=(e.clientX/w-.5)*2.4;tx=(e.clientY/h-.5)*.5;if(px!==null)boost=Math.min(boost+(Math.abs(e.clientX-px)+Math.abs(e.clientY-py))*.004,2);px=e.clientX;py=e.clientY});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function step(now){raf=requestAnimationFrame(step);if(!vis)return;const dt=Math.min((now-last)/1e3,.04);last=now;if(!born)born=now;const t=(now-born)/1e3;
-const fs=ramp(t,0,2),fd=ramp(t,1.2,3),fc=ramp(t,3,5);const k=Math.min(1,dt*3);ry+=(ty-ry)*k;rx+=(tx-rx)*k;grp.rotation.y=ry;grp.rotation.x=rx;boost*=Math.exp(-dt*1.5);fx(dt);flow+=dt*(SPD+boost*.5+feed*.4);clock+=dt;
+const fs=ramp(t,0,2),fd=ramp(t,1.2,3),fc=ramp(t,3,5);const k=Math.min(1,dt*3);ry+=(ty-ry)*k;rx+=(tx-rx)*k;grp.rotation.y=ry;grp.rotation.x=rx;boost*=Math.exp(-dt*1.5);fx(dt);flow+=dt*dir*(SPD+boost*.5+feed*.4);clock+=dt;
 if(clock>=1/30){clock-=1/30;st.forEach((s,i)=>draw(s,i,t,fs));sg.attributes.position.needsUpdate=true;sg.attributes.color.needsUpdate=true}
 for(let i=0;i<ND;i++){const d=dd[i],s=st[d.k];wp(tp,0,d.s,s.lane,flow*s.sp,s.ph,t);mx.makeScale(.02,.02,.02);mx.setPosition(tp[0],tp[1],tp[2]);dm.setMatrixAt(i,mx);
 const beat=.08+.92*Math.max(0,Math.sin(t*d.fr+d.pu))**2.5,v=d.b*beat*4.2*fd*(1+feed*.9);dc[i*3]=td.r*v;dc[i*3+1]=td.g*v;dc[i*3+2]=td.b*v}
