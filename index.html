@@ -373,6 +373,31 @@ border:1px solid rgba(255,255,255,.24);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.05),0 14px 34px -18px rgba(0,0,0,.45)}
 .field input,.field textarea{background:rgba(15,23,42,.15);border-color:rgba(255,255,255,.22)}
 .skill-track{background:rgba(255,255,255,.08)}
+/* skills: detection scan */
+#skills .chips{position:relative;gap:26px 10px;padding-top:20px}
+.chip{position:relative}
+.chip::before{content:"";position:absolute;inset:-4px;border:1.5px solid var(--fx,#14B8A6);border-radius:6px;opacity:0;transform:scale(1.35);transition:.4s;pointer-events:none}
+.chip i{position:absolute;left:-4px;top:-19px;background:rgba(15,23,42,.88);color:var(--fx,#14B8A6);border:1px solid var(--fx,#14B8A6);font:600 10px/1.5 'DM Sans',sans-serif;font-style:normal;padding:0 6px;border-radius:3px 3px 3px 0;opacity:0;transition:.3s .12s;white-space:nowrap;text-shadow:none;pointer-events:none}
+.chip.on::before{opacity:1;transform:none}.chip.on i{opacity:1}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--fx,#14B8A6);box-shadow:0 0 14px var(--fx,#14B8A6);opacity:0;pointer-events:none}
+.scan.go{animation:scn 2.2s linear}@keyframes scn{0%{top:0;opacity:1}100%{top:100%;opacity:1}}
+/* projects: cursor glow + tilt */
+.proj-card{position:relative}
+.proj-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--x,50%) var(--y,50%),rgba(20,184,166,.2),transparent 65%);background:radial-gradient(280px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--fx,#14B8A6) 30%,transparent),transparent 65%)}
+.proj-card:hover{border-color:color-mix(in srgb,var(--fx,#14B8A6) 60%,transparent)}
+.proj-card:hover::after{opacity:1}
+/* skills: 3D embedding cloud */
+.cloud{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:stretch}
+.cloud-cv{position:relative;height:440px;border-radius:14px;overflow:hidden}
+.cloud-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cloud-list{display:grid;gap:12px;align-content:center}
+.cat{text-align:left;color:inherit;font:inherit;cursor:pointer;padding:16px 18px;border-radius:12px;display:block;width:100%;transition:transform .25s,border-color .25s}
+.cat b{display:block;font-family:var(--font-head);font-size:1rem;margin-bottom:4px}
+.cat b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:hsl(var(--h) 90% 62%);margin-right:9px}
+.cat span{font-size:.84rem;color:var(--text-dim)}
+.cat.on{transform:translateX(6px);border-color:hsl(var(--h) 90% 60%)!important}
+.cloud-cv,.cat{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.012)),rgba(15,23,42,.07);-webkit-backdrop-filter:blur(5px) saturate(1.8);backdrop-filter:blur(5px) saturate(1.8);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.05),0 14px 34px -18px rgba(0,0,0,.45)}
+@media(max-width:800px){.cloud{grid-template-columns:1fr}.cloud-cv{height:340px}}
 </style>
 </head>
 <body>
@@ -463,31 +488,9 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.
       <h2 class="section-title reveal">A full-stack AI &amp; analytics toolkit</h2>
       <p class="section-sub reveal">From data engineering to model deployment, grouped by where each skill fits in the pipeline.</p>
 
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <h3>Machine Learning</h3>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>Deep Learning &amp; CNNs</b><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>TensorFlow / PyTorch</b><span>88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>Predictive Modeling</b><span>85%</span></div><div class="skill-track"><div class="skill-fill" data-w="85"></div></div></div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Generative AI</h3>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>RAG &amp; LangChain</b><span>92%</span></div><div class="skill-track"><div class="skill-fill" data-w="92"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>Prompt Engineering</b><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>Vector DBs (FAISS / Chroma)</b><span>87%</span></div><div class="skill-track"><div class="skill-fill" data-w="87"></div></div></div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Computer Vision</h3>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>YOLOv8 &amp; OpenCV</b><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>Object Detection</b><span>88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>Facial Landmark Detection</b><span>82%</span></div><div class="skill-track"><div class="skill-fill" data-w="82"></div></div></div>
-        </div>
-        <div class="skill-card reveal">
-          <h3>Business Intelligence</h3>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>Power BI</b><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>SQL</b><span>88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
-          <div class="skill-bar-row"><div class="skill-bar-top"><b>EDA &amp; Statistical Analysis</b><span>86%</span></div><div class="skill-track"><div class="skill-fill" data-w="86"></div></div></div>
-        </div>
+      <div class="cloud reveal">
+        <div class="cloud-cv"><canvas id="cloud" aria-label="Interactive 3D skill clusters"></canvas></div>
+        <div class="cloud-list" id="cloudList"></div>
       </div>
 
       <p class="chip-label reveal">Additional Skills</p>
@@ -952,12 +955,12 @@ for(let i=0;i<TAIL;i++){const at=i*3;wp(m.tr,at,cl(m.s-i*.005,.005,.995),q.lane,
 m.hd.position.set(m.tr[0],m.tr[1],m.tr[2]);m.hd.material.opacity=ends*.35*ent;m.geo.attributes.position.needsUpdate=true;m.geo.attributes.color.needsUpdate=true}
 // scroll: tornado travels down with the page, rotates, changes colour, dies at the end
 const PAL=[['#ffffff','#F9731A'],['#6C9CFF','#2563EB'],['#4FE3CF','#14B8A6'],['#FFC95C','#F59E0B'],['#FFB27A','#F9731A'],['#B79CFF','#8B5CF6'],['#F5A8FF','#D946EF'],['#8AD8FF','#38BDF8']].map(a=>[new T.Color(a[0]),new T.Color(a[1])]);
-let ps=0,lsy=scrollY;
+let ps=0,lsy=scrollY,fxn=0;const fxEls=[...document.querySelectorAll('#skills .chips,.proj-card')];
 function fx(dt){const sy=scrollY,p=cl(sy/Math.max(document.documentElement.scrollHeight-innerHeight,1),0,1);
 boost=Math.min(boost+Math.abs(sy-lsy)*.006,2.5);lsy=sy;const o=ps;ps=p;flow+=(ps-o)*9;
 {const c0=HS*FH-1.95,c1=1.55;grp.position.y=5-(c0+(c1-c0)*ps)}grp.rotation.y=ry;el.style.opacity=.75;
 const q=ps*(PAL.length-1),i=Math.min(Math.floor(q),PAL.length-2),f=q-i;
-tl.copy(PAL[i][0]).lerp(PAL[i+1][0],f);td.copy(tl).lerp(WH,.35);cc.copy(PAL[i][1]).lerp(PAL[i+1][1],f)}
+tl.copy(PAL[i][0]).lerp(PAL[i+1][0],f);td.copy(tl).lerp(WH,.35);cc.copy(PAL[i][1]).lerp(PAL[i+1][1],f);if(++fxn%10===0){const s='#'+tl.getHexString();fxEls.forEach(e=>e.style.setProperty('--fx',s))}}
 function size(){const w=el.clientWidth||1,h=el.clientHeight||1;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(el);size();
 let flow=0,clock=0,born=0,last=performance.now(),vis=true,raf,rx=0,ry=0,tx=0,ty=0,boost=0,px=null,py=null;
@@ -974,5 +977,137 @@ if(reduce){born=1;flow=0;last=performance.now();step(performance.now()+4000);can
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;last=performance.now()}).observe(el);
 })();
 </script>
+<script>
+(()=>{const box=document.querySelector('#skills .chips');if(box){const cs=[...box.querySelectorAll('.chip')],sc=document.createElement('span');sc.className='scan';box.appendChild(sc);
+cs.forEach((c,i)=>{const s=document.createElement('i');s.textContent='skill '+(.9+(i*37%9)/100).toFixed(2);c.appendChild(s);c.addEventListener('mouseenter',()=>c.classList.add('on'));c.addEventListener('mouseleave',()=>c.classList.remove('on'))});
+let busy=0;const run=()=>{if(busy)return;busy=1;sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go');cs.forEach((c,i)=>{setTimeout(()=>c.classList.add('on'),350+i*90);setTimeout(()=>c.classList.remove('on'),3300+i*40)});setTimeout(()=>busy=0,4600)};
+new IntersectionObserver(e=>e[0].isIntersecting&&run(),{threshold:.5}).observe(box)}
+document.querySelectorAll('.proj-card').forEach(c=>{const ls=[...c.querySelectorAll('.proj-links a')];
+c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');
+c.style.transform='perspective(900px) rotateX('+((.5-y/r.height)*6).toFixed(2)+'deg) rotateY('+((x/r.width-.5)*6).toFixed(2)+'deg) translateY(-6px)';
+ls.forEach(a=>{const q=a.getBoundingClientRect(),dx=e.clientX-(q.left+q.width/2),dy=e.clientY-(q.top+q.height/2);a.style.transform=Math.hypot(dx,dy)<110?'translate('+dx*.3+'px,'+dy*.3+'px)':''})});
+c.addEventListener('pointerleave',()=>{c.style.transform='';ls.forEach(a=>a.style.transform='')})});
+})();
+</script>
+<script>
+(()=>{const cv=document.getElementById('cloud');if(!cv)return;
+const CAT=[['Machine Learning',215,['Deep Learning & CNNs','TensorFlow / PyTorch','Scikit-learn','Predictive Modeling']],['Generative AI',275,['RAG & LangChain','Prompt Engineering','Vector DBs (FAISS / Chroma)','Hugging Face','AI Agents']],['Computer Vision',170,['YOLOv8 & OpenCV','Object Detection','Facial Landmarks','OCR']],['Business Intelligence',40,['Power BI','DAX','Power Query','SQL','EDA & Statistics']]];
+const R=Math.random,TAU=Math.PI*2,g=cv.getContext('2d'),list=document.getElementById('cloudList'),N=innerWidth<800?150:260,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=1,H=1,sel=-1,pin=-1,vis=true;const m={x:-999,y:-999};
+const ctr=CAT.map((c,k)=>{const a=k/CAT.length*TAU;return[Math.cos(a)*.8,(R()-.5)*.8,Math.sin(a)*.8]}),pts=[];
+ctr.forEach((v,k)=>{for(let i=0;i<N;i++)pts.push({k,x:v[0]+(R()+R()+R()-1.5)*.38,y:v[1]+(R()+R()+R()-1.5)*.38,z:v[2]+(R()+R()+R()-1.5)*.38})});
+list.innerHTML=CAT.map((c,k)=>'<button type="button" class="cat" style="--h:'+c[1]+'"><b>'+c[0]+'</b><span>'+c[2].join(' · ')+'</span></button>').join('');
+const bs=[...list.children];
+bs.forEach((b,k)=>{b.onmouseenter=b.onfocus=()=>sel=k;b.onmouseleave=b.onblur=()=>sel=-1;b.onclick=()=>pin=pin===k?-1:k});
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width||1;H=r.height||1;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+new ResizeObserver(size).observe(cv);size();
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+cv.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+let hov=-1;cv.addEventListener('click',()=>{if(hov>=0)pin=pin===hov?-1:hov});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+function frame(t){requestAnimationFrame(frame);if(!vis)return;g.clearRect(0,0,W,H);
+const a=reduce?.6:t/5000,cs=Math.cos(a),sn=Math.sin(a),S=Math.min(W,H)*.42;
+const pr=(x,y,z)=>{const X=x*cs-z*sn,Z=x*sn+z*cs,p=2.6/(2.6+Z);return[W/2+X*S*p,H/2+y*S*p,p]};
+hov=-1;let b=110;ctr.forEach((v,k)=>{const p=pr(v[0],v[1],v[2]),d=Math.hypot(p[0]-m.x,p[1]-m.y);if(d<b){b=d;hov=k}});
+const act=pin>=0?pin:hov>=0?hov:sel;bs.forEach((e,k)=>e.classList.toggle('on',k===act));
+pts.forEach(q=>{const p=pr(q.x,q.y,q.z),on=act<0||act===q.k;g.fillStyle='hsla('+CAT[q.k][1]+',90%,'+(on?65:35)+'%,'+(on?.9:.22)+')';g.fillRect(p[0],p[1],2*p[2]+.5,2*p[2]+.5)});
+g.font='600 14px "DM Sans",sans-serif';g.textAlign='center';
+ctr.forEach((v,k)=>{if(act>=0&&act!==k)return;const p=pr(v[0],v[1],v[2]);g.fillStyle=act===k?'#fff':'rgba(255,255,255,.5)';g.fillText(CAT[k][0],p[0],p[1]-58)})}
+requestAnimationFrame(frame)})();
+</script>
+<style>
+/* ---------- 1. Cursor glow + lit border on ALL cards ---------- */
+.fxc{--c:#14B8A6;transition:transform .25s ease,border-color .3s,box-shadow .3s,opacity .7s}
+.fxc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(280px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--c) 24%,transparent),transparent 65%)}
+.fxc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),var(--c),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fxc:hover::after,.fxc:hover::before{opacity:1}
+.fxc:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 22px rgba(255,255,255,.05),0 18px 40px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+.cat{--c:hsl(var(--h) 90% 62%)}
+
+/* ---------- 2. Skill "detection" scan: theme colours ---------- */
+.scan{background:linear-gradient(90deg,#3B82F6,#A855F7,#14B8A6,#F59E0B)!important;
+  box-shadow:0 0 14px rgba(20,184,166,.9),0 0 30px rgba(168,85,247,.35)!important}
+.chip.on::before{box-shadow:0 0 12px -2px var(--fx),inset 0 0 8px -4px var(--fx)}
+.chip.on i{background:color-mix(in srgb,var(--fx) 20%,rgba(15,23,42,.92))}
+.chip.highlight.on{color:hsl(var(--h) 90% 70%);border-color:var(--fx);background:hsl(var(--h) 90% 60%/.12)}
+
+/* ---------- 3. HUD that fills the empty space of the cloud card ---------- */
+.cloud-hud{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:grid;gap:10px}
+.hud-top{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-faint);font-weight:600}
+.hud-top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;animation:hudp 1.8s ease-in-out infinite}
+.hud-top em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--text-dim)}
+@keyframes hudp{0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,.5)}50%{box-shadow:0 0 0 6px rgba(20,184,166,0)}}
+.hud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hud-tile{padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
+.hud-tile b{display:block;font:700 .78rem var(--font-head);margin-bottom:2px}
+.hud-tile span{font-size:.72rem;color:var(--text-dim)}
+.hud-tile u{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden;text-decoration:none}
+.hud-tile s{display:block;height:100%;background:hsl(var(--h) 90% 62%);text-decoration:none}
+.hud-tile:hover,.hud-tile.on{border-color:hsl(var(--h) 90% 62%);box-shadow:0 0 18px -6px hsl(var(--h) 90% 62%);transform:translateY(-2px)}
+@media(max-width:800px){.cloud-hud{display:none}}
+</style>
+
+<script>
+(()=>{
+/* ---- 1. cursor glow on every card, in theme colours (blue / teal / amber) ---- */
+const BL='#3B82F6',TL='#14B8A6',AM='#F59E0B';
+const groups={
+  '.point':[TL,BL,AM,TL],'.skill-card':[TL,BL],'.tl-card':[BL,TL,AM],'.proj-card':[TL,BL,AM],
+  '.edu-card':[AM],'.cert-item':[AM,TL,BL],'.lang-badge':[TL,BL,AM],'.ach-card':[AM,TL,BL],
+  '.contact-card':[BL,TL,AM],'.form-card':[TL],'.info-card':[TL],'.cat':[]
+};
+const noTilt=['.cat','.form-card','.proj-card','.info-card'];   // proj-card already has its own tilt
+Object.entries(groups).forEach(([sel,cols])=>{
+  document.querySelectorAll(sel).forEach((el,i)=>{
+    el.classList.add('fxc');
+    if(cols.length)el.style.setProperty('--c',cols[i%cols.length]);
+    if(getComputedStyle(el).position==='static')el.style.position='relative';
+    const tilt=!noTilt.some(s=>el.matches(s));
+    el.addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse')return;
+      const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px');
+      if(tilt)el.style.transform='perspective(900px) rotateX('+((.5-y/r.height)*5).toFixed(2)+'deg) rotateY('+((x/r.width-.5)*5).toFixed(2)+'deg) translateY(-4px)';
+    });
+    el.addEventListener('pointerleave',()=>{if(tilt)el.style.transform=''});
+  });
+});
+
+/* ---- 2. skill detection: each chip gets its cluster colour + YOLO-style label ---- */
+const map=[[/tensorflow|scikit|mlflow|nlp|python|pandas|numpy|hypothesis|time series/i,215],  // Machine Learning  – blue
+           [/rag|hugging|agent/i,275],                                                       // Generative AI     – purple
+           [/yolo|ocr/i,170],                                                                // Computer Vision   – teal
+           [/power|dax|sql|mongo|etl|warehous|storytelling/i,40]];                           // BI                – amber
+document.querySelectorAll('#skills .chips .chip').forEach((c,i)=>{
+  const name=c.childNodes[0].textContent.trim(),h=(map.find(m=>m[0].test(name))||[0,190])[1];
+  c.style.setProperty('--h',h);c.style.setProperty('--fx','hsl('+h+' 90% 62%)');
+  const l=c.querySelector('i');if(l)l.textContent=name.toLowerCase().split(' ')[0]+' '+(.88+(i*37%11)/100).toFixed(2);
+});
+
+/* ---- 3. HUD inside the 3D cloud card ---- */
+const cv=document.querySelector('.cloud-cv'),list=document.getElementById('cloudList'),cats=list?[...list.querySelectorAll('.cat')]:[];
+if(cv&&cats.length){
+  const hud=document.createElement('div');hud.className='cloud-hud';
+  hud.innerHTML='<div class="hud-top"><span><i></i>Live skill embedding space</span><em>hover or click a cluster</em></div><div class="hud-grid">'+
+    cats.map(c=>{const n=c.querySelector('span').textContent.split(' · ').length;
+      return '<div class="hud-tile" style="--h:'+c.style.getPropertyValue('--h').trim()+'"><b>'+c.querySelector('b').textContent+'</b><span>'+n+' skills</span><u><s style="width:'+n/5*100+'%"></s></u></div>'}).join('')+'</div>';
+  cv.appendChild(hud);
+  const tiles=[...hud.querySelectorAll('.hud-tile')];
+  tiles.forEach((t,k)=>{
+    t.addEventListener('mouseenter',()=>cats[k].dispatchEvent(new Event('mouseenter')));
+    t.addEventListener('mouseleave',()=>cats[k].dispatchEvent(new Event('mouseleave')));
+    t.addEventListener('click',()=>cats[k].click());
+  });
+  new MutationObserver(()=>tiles.forEach((t,k)=>t.classList.toggle('on',cats[k].classList.contains('on'))))
+    .observe(list,{attributes:true,subtree:true,attributeFilter:['class']});
+}
+})();
+</script>
+
 </body>
 </html>
