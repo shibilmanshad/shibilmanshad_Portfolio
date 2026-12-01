@@ -1036,20 +1036,6 @@ requestAnimationFrame(frame)})();
 .chip.on i{background:color-mix(in srgb,var(--fx) 20%,rgba(15,23,42,.92))}
 .chip.highlight.on{color:hsl(var(--h) 90% 70%);border-color:var(--fx);background:hsl(var(--h) 90% 60%/.12)}
 
-/* ---------- 3. HUD that fills the empty space of the cloud card ---------- */
-.cloud-hud{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:grid;gap:10px}
-.hud-top{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-faint);font-weight:600}
-.hud-top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;animation:hudp 1.8s ease-in-out infinite}
-.hud-top em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--text-dim)}
-@keyframes hudp{0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,.5)}50%{box-shadow:0 0 0 6px rgba(20,184,166,0)}}
-.hud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.hud-tile{padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
-.hud-tile b{display:block;font:700 .78rem var(--font-head);margin-bottom:2px}
-.hud-tile span{font-size:.72rem;color:var(--text-dim)}
-.hud-tile u{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden;text-decoration:none}
-.hud-tile s{display:block;height:100%;background:hsl(var(--h) 90% 62%);text-decoration:none}
-.hud-tile:hover,.hud-tile.on{border-color:hsl(var(--h) 90% 62%);box-shadow:0 0 18px -6px hsl(var(--h) 90% 62%);transform:translateY(-2px)}
-@media(max-width:800px){.cloud-hud{display:none}}
 </style>
 
 <script>
@@ -1089,23 +1075,6 @@ document.querySelectorAll('#skills .chips .chip').forEach((c,i)=>{
   const l=c.querySelector('i');if(l)l.textContent=name.toLowerCase().split(' ')[0]+' '+(.88+(i*37%11)/100).toFixed(2);
 });
 
-/* ---- 3. HUD inside the 3D cloud card ---- */
-const cv=document.querySelector('.cloud-cv'),list=document.getElementById('cloudList'),cats=list?[...list.querySelectorAll('.cat')]:[];
-if(cv&&cats.length){
-  const hud=document.createElement('div');hud.className='cloud-hud';
-  hud.innerHTML='<div class="hud-top"><span><i></i>Live skill embedding space</span><em>hover or click a cluster</em></div><div class="hud-grid">'+
-    cats.map(c=>{const n=c.querySelector('span').textContent.split(' · ').length;
-      return '<div class="hud-tile" style="--h:'+c.style.getPropertyValue('--h').trim()+'"><b>'+c.querySelector('b').textContent+'</b><span>'+n+' skills</span><u><s style="width:'+n/5*100+'%"></s></u></div>'}).join('')+'</div>';
-  cv.appendChild(hud);
-  const tiles=[...hud.querySelectorAll('.hud-tile')];
-  tiles.forEach((t,k)=>{
-    t.addEventListener('mouseenter',()=>cats[k].dispatchEvent(new Event('mouseenter')));
-    t.addEventListener('mouseleave',()=>cats[k].dispatchEvent(new Event('mouseleave')));
-    t.addEventListener('click',()=>cats[k].click());
-  });
-  new MutationObserver(()=>tiles.forEach((t,k)=>t.classList.toggle('on',cats[k].classList.contains('on'))))
-    .observe(list,{attributes:true,subtree:true,attributeFilter:['class']});
-}
 })();
 </script>
 
